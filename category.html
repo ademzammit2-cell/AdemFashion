@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Category — Mon Site</title>
+    <link rel="stylesheet" href="runway.css" />
+    <style>
+      /* ===== CATEGORY PAGE ===== */
+      .cp-hero { padding: 56px 20px 12px; text-align: center; }
+      .cp-crumb { margin: 0 0 12px; font-size: 13px; color: #66625c; }
+      .cp-crumb a:hover { text-decoration: underline; }
+      .cp-title { margin: 0 0 10px; font-size: 40px; font-weight: 400; }
+      .cp-desc { max-width: 520px; margin: 0 auto; font-size: 15px; color: #66625c; }
+
+      .cp-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 24px 20px 32px; }
+      .cp-tabs a {
+        padding: 10px 22px; border: 1px solid #151413;
+        font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .cp-tabs a:hover, .cp-tabs a.is-active { background: #151413; color: #fff; }
+
+      .cp-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        max-width: 1280px; margin: 0 auto; padding: 0 40px 16px; font-size: 13px; color: #66625c;
+      }
+      .cp-bar select { padding: 8px 10px; border: 1px solid #c8c8c8; background: #fff; color: #151413; }
+
+      .cp-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 16px;
+        max-width: 1280px; margin: 0 auto; padding: 0 40px 72px;
+      }
+      .p-card { position: relative; }
+      .p-img {
+        display: flex; align-items: center; justify-content: center;
+        aspect-ratio: 1 / 1.1; background: #f2f2f2 center / cover no-repeat; color: #b9b9b9;
+      }
+      .p-heart { position: absolute; top: 10px; right: 10px; padding: 4px; border: 0; background: none; cursor: pointer; }
+      .p-heart svg { fill: none; }
+      .p-heart.on svg { fill: #151413; }
+      .p-name { margin: 12px 0 4px; font-size: 14px; }
+      .p-price { font-size: 14px; font-weight: 600; }
+
+      @media (max-width: 989px) { .cp-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 749px) {
+        .cp-title { font-size: 30px; }
+        .cp-bar { padding: 0 16px 16px; }
+        .cp-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px; padding: 0 16px 48px; }
+      }
+      /* ===== SEARCH RESULTS ===== */
+      .cp-empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: #66625c; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header shopify-section-group-header-group">
+      <a href="index.html" class="brand" aria-label="Home">
+        <img src="logo2.png" alt="Mon logo" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="dropdown">
+          <summary>Category</summary>
+          <div class="dropdown-menu">
+            <a href="category.html?cat=women">Women</a>
+            <a href="category.html?cat=men">Men</a>
+            <a href="category.html?cat=girls">Girls</a>
+            <a href="category.html?cat=boys">Boys</a>
+          </div>
+        </details>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-icons">
+        <a href="#favorites" class="icon-btn" aria-label="Favorites">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+          </svg>
+        </a>
+        <a href="#search" class="icon-btn" aria-label="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </a>
+        <a href="#account" class="icon-btn" aria-label="Account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+          </svg>
+        </a>
+        <button type="button" id="open-bag" aria-label="Open styling bag">
+          <svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2" />
+          </svg>
+          <span data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="cp-hero">
+        <p class="cp-crumb"><a href="index.html">Home</a> / <span id="cp-crumb">Women</span></p>
+        <h1 class="cp-title" id="cp-title">Women</h1>
+        <p class="cp-desc" id="cp-desc"></p>
+      </section>
+
+      <nav class="cp-tabs" id="cp-tabs" aria-label="Categories"></nav>
+
+      <div class="cp-bar">
+        <span id="cp-count"></span>
+        <label>Sort by
+          <select id="cp-sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+      <section class="cp-grid" id="cp-grid" aria-label="Products"></section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p><a href="mailto:ademzammit2@gmail.com">ademzammit2@gmail.com</a></p>
+          <p><a href="tel:+21695320069">+216 95 320 069</a></p>
+          <p>Nabeul, Tunisia</p>
+        </div>
+        <div class="footer-col">
+          <h3>Category</h3>
+          <p><a href="category.html?cat=women">Women</a></p>
+          <p><a href="category.html?cat=men">Men</a></p>
+          <p><a href="category.html?cat=girls">Girls</a></p>
+          <p><a href="category.html?cat=boys">Boys</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p>Get updates when we add something new to the site.</p>
+          <form id="newsletter-form" class="newsletter" novalidate>
+            <input type="email" id="newsletter-email" name="email" placeholder="Your email" aria-label="Your email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="newsletter-msg" class="newsletter-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="footer-brand">
+        <img src="logo2.png" alt="Adem Fashion" />
+        <p>Copyright &copy; 2026 Adem Fashion. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="search.js"></script>
+    <script>
+      var key = new URLSearchParams(location.search).get('cat');
+      if (!DATA[key]) key = 'women';
+      var cat = DATA[key];
+
+      document.title = cat.name + ' — Mon Site';
+      document.getElementById('cp-title').textContent = cat.name;
+      document.getElementById('cp-crumb').textContent = cat.name;
+      document.getElementById('cp-desc').textContent = cat.desc;
+
+      var tabs = document.getElementById('cp-tabs');
+      Object.keys(DATA).forEach(function (k) {
+        var a = document.createElement('a');
+        a.href = 'category.html?cat=' + k;
+        a.textContent = DATA[k].name;
+        if (k === key) a.className = 'is-active';
+        tabs.appendChild(a);
+      });
+
+      var HEART = '<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+      var SHIRT = '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 3 3 6l2 4 2-1v11h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>';
+      var grid = document.getElementById('cp-grid');
+      var count = document.getElementById('cp-count');
+
+      function money(v) {
+        var n = Number(v);
+        return n % 1 ? n.toFixed(2) : String(n);
+      }
+
+      function render(list) {
+        grid.innerHTML = '';
+        list.forEach(function (it) {
+          var card = document.createElement('article');
+          card.className = 'p-card';
+          card.innerHTML =
+            '<div class="p-img">' + (it[2] ? '<img src="' + it[2] + '" alt="" style="width:100%;height:100%;object-fit:cover">' : SHIRT) + '</div>' +
+            '<button type="button" class="p-heart" aria-label="Add to favorites">' + HEART + '</button>' +
+            '<p class="p-name"></p>' +
+            '<p class="p-price">' + money(it[1]) + '</p>';
+          card.querySelector('.p-name').textContent = it[0];
+          card.dataset.cat = it[3];
+          card.dataset.id = it[3] + ':' + it[0];
+          card.dataset.name = it[0];
+          card.dataset.price = it[1];
+          card.dataset.img = it[2] || '';
+          grid.appendChild(card);
+        });
+        count.textContent = list.length + ' products';
+        syncHearts();
+      }
+
+      function syncHearts() {
+        if (!window.Favorites) return;
+        grid.querySelectorAll('.p-card').forEach(function (c) {
+          var on = window.Favorites.has(c.dataset.id);
+          var h = c.querySelector('.p-heart');
+          h.classList.toggle('on', on);
+          h.setAttribute('aria-pressed', on);
+        });
+      }
+      document.addEventListener('favorites:change', syncHearts);
+
+      grid.addEventListener('click', function (e) {
+        var h = e.target.closest('.p-heart');
+        if (!h || !window.Favorites) return;
+        var c = h.closest('.p-card');
+        window.Favorites.toggle({
+          id: c.dataset.id,
+          name: c.dataset.name,
+          price: Number(c.dataset.price),
+          img: c.dataset.img,
+          cat: c.dataset.cat
+        });
+      });
+
+      var sortSelect = document.getElementById('cp-sort');
+      var rawQuery = SiteSearch.getText();
+
+      function getVisibleProducts() {
+        var result;
+        if (rawQuery === '') {
+          result = cat.items.map(function (it) { return [it[0], it[1], it[2] || '', key]; });
+        } else {
+          result = searchProducts(rawQuery);
+        }
+        if (sortSelect.value === 'low')  result.sort(function (a, b) { return a[1] - b[1]; });
+        if (sortSelect.value === 'high') result.sort(function (a, b) { return b[1] - a[1]; });
+        return result;
+      }
+
+      function update() {
+        var list = getVisibleProducts();
+        render(list);
+        if (list.length === 0) {
+          grid.innerHTML = '<p class="cp-empty">No product found.</p>';
+        }
+        if (rawQuery !== '') {
+          count.textContent = list.length + ' result(s) for "' + rawQuery + '"';
+        }
+      }
+
+      SiteSearch.onSearch = function (text) {
+        rawQuery = text;
+        update();
+      };
+
+      sortSelect.addEventListener('change', update);
+      update();
+
+      (function () {
+        var dd = document.querySelector('.dropdown');
+        if (!dd) return;
+        document.addEventListener('click', function (e) {
+          if (!dd.contains(e.target) || e.target.closest('.dropdown-menu a')) dd.removeAttribute('open');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') dd.removeAttribute('open');
+        });
+      })();
+
+      (function () {
+        var form = document.getElementById('newsletter-form');
+        var input = document.getElementById('newsletter-email');
+        var msg = document.getElementById('newsletter-msg');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+          msg.textContent = ok ? 'Thanks! You will receive our updates.' : 'Please enter a valid email.';
+          msg.className = 'newsletter-msg ' + (ok ? 'ok' : 'err');
+          if (ok) form.reset();
+        });
+      })();
+
+      (function () {
+        var KEY = 'cookie-consent';
+        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+        var overlay = document.createElement('div');
+        overlay.className = 'cookie-overlay';
+        overlay.innerHTML =
+          '<div class="cookie-box" role="dialog" aria-modal="true" aria-labelledby="cookie-title">' +
+            '<h2 id="cookie-title">How Mon Site uses cookies</h2>' +
+            '<p>We use cookies that help us provide you with the best possible shopping experience. ' +
+            'For example, they allow us to display personalised content, as well as analyse and improve ' +
+            'the operation of our website. <a href="#privacy">Privacy Policy</a></p>' +
+            '<div class="cookie-options" hidden>' +
+              '<label><input type="checkbox" checked disabled> Necessary (always on)</label>' +
+              '<label><input type="checkbox" id="ck-analytics"> Analytics</label>' +
+              '<label><input type="checkbox" id="ck-marketing"> Marketing</label>' +
+            '</div>' +
+            '<div class="cookie-actions">' +
+              '<button type="button" class="cookie-choose" data-act="choose">Let me choose</button>' +
+              '<button type="button" class="cookie-reject" data-act="reject">Reject all</button>' +
+              '<button type="button" class="cookie-accept" data-act="accept">Accept all</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(overlay);
+
+        function save(choice) {
+          try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+          overlay.remove();
+        }
+
+        overlay.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-act]');
+          if (!btn) return;
+          var act = btn.dataset.act;
+          if (act === 'accept') save({ necessary: true, analytics: true, marketing: true });
+          if (act === 'reject') save({ necessary: true, analytics: false, marketing: false });
+          if (act === 'choose') {
+            overlay.querySelector('.cookie-options').hidden = false;
+            overlay.querySelector('.cookie-reject').hidden = true;
+            btn.textContent = 'Save my choices';
+            btn.dataset.act = 'save';
+          }
+          if (act === 'save') {
+            save({
+              necessary: true,
+              analytics: overlay.querySelector('#ck-analytics').checked,
+              marketing: overlay.querySelector('#ck-marketing').checked
+            });
+          }
+        });
+
+        overlay.querySelector('.cookie-accept').focus();
+      })();
+    </script>
+
+    <script src="bag.js" defer></script>
+    <script src="marketing-checkout.js" defer></script>
+    <script src="product-details.js" defer></script>
+    <script src="favorites.js" defer></script>
+    <script src="account-menu.js" defer></script>
+  </body>
+</html>
